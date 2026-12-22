@@ -32,8 +32,9 @@ THE CYCLE
  7. Waits for the farm site to load, then clicks Buffs.
  8. Navigation (if ticked): clicks Nav 1, holds D so the camera follows,
     then runs each ticked Nav 2 to Nav 8 click.
- 9. Walks with W for the "Hold W duration". If the screen stops changing,
-    it turns with D and tries again.
+ 9. With navigation on: walks straight with W for the "Hold W duration"
+    (0 skips it). With navigation off: walks with W, and turns with D and
+    tries again if the screen stops changing.
 10. Starts the next cycle.
 
 SETUP

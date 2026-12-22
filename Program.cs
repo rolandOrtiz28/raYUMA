@@ -693,9 +693,12 @@ namespace RaYUMA
                     SetStatus("CYCLE " + (completedCycles + 1) + " — MOVING TO FARM SPOT");
                     if (settings.UseNavigation)
                     {
+                        // Navigation already leads to the farm site: no turning search afterwards,
+                        // only an optional straight W push (0 = start attacking right away).
                         if (!RunNavigation(completedCycles + 1)) break;
+                        if (settings.HoldWSeconds > 0 && !HoldKeyForSeconds(VK_W, settings.HoldWSeconds)) break;
                     }
-                    if (!WalkWithUnstick(settings.HoldWSeconds * 1000, (int)Math.Round(settings.HoldDSeconds * 1000m))) break;
+                    else if (!WalkWithUnstick(settings.HoldWSeconds * 1000, (int)Math.Round(settings.HoldDSeconds * 1000m))) break;
 
                     completedCycles++;
                     SetStatus("CYCLE COMPLETED: " + completedCycles);
