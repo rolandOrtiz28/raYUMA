@@ -1,43 +1,63 @@
 raYUMA v1.2 - BILLPOSTER EDITION
 ================================
 
-This package contains the C# source and Windows build script.
-
-NEW IN v1.2
------------
-- Adds a separate Monster CCTV visual motion-monitor window.
-- Shows a live screen preview and highlights regions that change between frames.
-- Displays live cursor X/Y coordinates while monitoring.
-- Adjustable visual-change sensitivity.
-- Keeps the existing four configurable drag steps, local XML settings, and F6/F7/F8 hotkeys.
-
-IMPORTANT LIMITATIONS
----------------------
-- The CCTV feature is a basic visual motion detector, NOT an AI monster recognizer.
-- It highlights screen regions that change; spell effects, UI animation, camera movement,
-  other players, and moving monsters can all trigger highlights.
-- It does not know actual game-world coordinates, identify monster names, or automatically
-  follow targets.
-- Screen capture is intended for windowed or borderless gameplay. Some exclusive-fullscreen
-  or protected capture modes may show a black/blank preview.
-- The motion monitor is passive. It does not make gameplay decisions or bypass anti-cheat.
+A Windows app that runs a repeating farm / teleport / return cycle by sending
+mouse and keyboard input. This package contains the C# source and build script.
 
 BUILD
 -----
-1. Extract the entire ZIP to a normal folder.
-2. Double-click Build-raYUMA.bat.
-3. If the Windows .NET Framework C# compiler is available, the EXE is created at:
-   publish\raYUMA.exe
-4. The Billposter background is embedded in the EXE.
+1. Download or clone the project to a normal folder.
+2. Close raYUMA if it is running.
+3. Double-click Build-raYUMA.bat.
+4. The program is created at publish\raYUMA.exe
 
-The build script checks compiler exit status and will not claim success if compilation fails.
-The application uses Windows APIs and .NET Framework components already present on many
-Windows installations. No internet connection is required to run the compiled application.
+It uses the C# compiler that comes with the Windows .NET Framework.
+No .NET 8 SDK or internet connection is needed.
 
 HOTKEYS
 -------
-F6: Start/Stop configured drag sequence
-F7: Emergency release / stop
-F8: Capture the selected start/end coordinate
+F6  Start / stop
+F7  Emergency stop (releases all held keys and buttons)
+F8  Capture the screen position for the button you last chose
 
-Use automation only where permitted by the game/server rules.
+THE CYCLE
+---------
+ 1. Farm: repeats the four drag actions from the FARM LOOP tab for the
+    farming duration.
+ 2. Break.
+ 3. Stop fighting: presses Escape, then holds W.
+ 4. Clicks the Flaris teleport.
+ 5. Waits, then clicks OK on the "Would you like to leave?" prompt.
+ 6. Clicks the farm-site teleport, then selects the channel.
+ 7. Waits for the farm site to load, then clicks Buffs.
+ 8. Navigation (if ticked): clicks Nav 1, holds D so the camera follows,
+    then runs each ticked Nav 2 to Nav 8 click.
+ 9. Walks with W for the "Hold W duration". If the screen stops changing,
+    it turns with D and tries again.
+10. Starts the next cycle.
+
+SETUP
+-----
+1. On the CYCLE SETTINGS tab, press Capture next to each position, move the
+   mouse to the spot in the game, and press F8.
+2. Capture the OK button while the leave prompt is open.
+3. For navigation, capture Nav 1 on the game's compass / navigation icon.
+   Capture Nav 2 onwards on the path to the farm site, with the camera in the
+   position it has after Nav 1.
+4. Set each wait long enough for the game to respond. The app does not detect
+   the prompt, loading screens or arrival. It only waits the time you set.
+5. Test one cycle with a short farming duration.
+
+The OK click always happens. If the prompt is not open, it clicks the game
+world at that position.
+
+FILES
+-----
+Next to the program:
+  raYUMA-settings.xml    your saved settings
+  raYUMA-walk-log.txt    log of the W walk, for troubleshooting
+
+Captured positions are screen coordinates. Capture them again if you move or
+resize the game window, or change the screen resolution or scaling.
+
+Use automation only where the game and server rules permit it.
